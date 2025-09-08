@@ -40,6 +40,7 @@ test/
 cached_features/
 custom_music
 custom_music_one_song/
+scripts/
 
 # Specific file types to ignore
 # =================================
