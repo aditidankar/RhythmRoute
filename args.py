@@ -20,6 +20,7 @@ def parse_train_opt():
     parser.add_argument(
         "--wandb_pj_name", type=str, default="EDGE_Trajectory", help="project name"
     )
+    parser.add_argument("--wandb_id", type=str, default=None, help="Manually specify wandb run ID for resuming")
     parser.add_argument("--batch_size", type=int, default=64, help="batch size")
     parser.add_argument("--epochs", type=int, default=2000)
     # parser.add_argument("--learning_rate", type=float, default=4e-4, help="optimizer learning rate")
