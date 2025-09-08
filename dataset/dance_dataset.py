@@ -69,33 +69,29 @@ class AISTPPDataset(Dataset):
         if not force_reload and pickle_name in os.listdir(backup_path):
             print("Using cached dataset...")
             with open(os.path.join(backup_path, pickle_name), "rb") as f:
-                self.data = pickle.load(f)
+                data = pickle.load(f)
         else:
-            print("Loading and processing dataset...")
+            print("Loading dataset...")
             data = self.load_aistpp()  # Call this last
-            print(
-                f"Loaded {self.name} raw dataset with dimensions: Pos: {data['pos'].shape}, Q: {data['q'].shape}"
-            )
-            # process data, convert to 6dof etc
-            pose_input, root_trajectories = self.process_dataset(
-                data["pos"], data["q"]
-            )  # Added root_trajectories
-
-            self.data = {
-                "pose": pose_input,
-                "root_trajectory": root_trajectories,
-                "filenames": data["filenames"],
-                "wavs": data["wavs"],
-            }
             with open(os.path.join(backup_path, pickle_name), "wb") as f:
-                pickle.dump(self.data, f, pickle.HIGHEST_PROTOCOL)
+                pickle.dump(data, f, pickle.HIGHEST_PROTOCOL)
 
         print(
-            f"Using {self.name} Dataset With Dimensions: Pose: {self.data['pose'].shape}, Trajectory: {self.data['root_trajectory'].shape}"
+            f"Loaded {self.name} Dataset With Dimensions: Pos: {data['pos'].shape}, Q: {data['q'].shape}"
         )
 
-        assert len(self.data["pose"]) == len(self.data["filenames"])
-        self.length = len(self.data["pose"])
+        # process data, convert to 6dof etc
+        # pose_input = self.process_dataset(data["pos"], data["q"])
+        pose_input, root_trajectories = self.process_dataset(data["pos"], data["q"]) # Added root_trajectories: ADITI
+        
+        self.data = {
+            "pose": pose_input,
+            "root_trajectory": root_trajectories, # Added: ADITI
+            "filenames": data["filenames"],
+            "wavs": data["wavs"],
+        }
+        assert len(pose_input) == len(data["filenames"])
+        self.length = len(pose_input)
 
     def __len__(self):
         return self.length
