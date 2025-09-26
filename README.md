@@ -1,5 +1,13 @@
 ## RhythmRoute: Trajectory-Conditioned Dance Generation from Music
 
+### Work in Development
+Please check out the relevant branches for code changes:
+* Min-Max normalization: https://github.com/aditidankar/RhythmRoute/tree/add_traj_aditi
+* Z-Normalization: https://github.com/aditidankar/RhythmRoute/tree/traj-znorm
+* Ablation (Filtered Jazz Ballet dataset):
+	* Min-Max normalization: https://github.com/aditidankar/RhythmRoute/tree/jazzballet-minmax
+ 	* Z-nomralization: https://github.com/aditidankar/RhythmRoute/tree/jazzballet-znorm
+
 ### Abstract
 RhythmRoute is a method for trajectory-conditioned dance generation from music. It builds upon **EDGE: Editable Dance Generation From Music** (CVPR 2023), a state-of-the-art music-to-dance model. RhythmRoute enhances EDGE by allowing users to specify a 3D trajectory for the dancer to follow, providing fine-grained control over the generated motion's spatial path. This is achieved by conditioning a transformer-based diffusion model on both powerful music features from Jukebox and the desired 3D trajectory data. The model can create realistic, physically-plausible dances that are synchronized with the music while adhering to the user-defined path, enabling new creative possibilities for choreographers and artists.
 
